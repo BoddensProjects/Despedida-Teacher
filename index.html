@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Despedida y gracias — Profesor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap');
+    :root{
+      --bg:#050816;
+      --card:#07102a;
+      --accent:#00f6ff;
+      --accent2:#7c5cff;
+    }
+    html,body{height:100%}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; overflow-x:hidden;}
+    .neon { text-shadow: 0 0 8px rgba(0,246,255,0.4), 0 0 24px rgba(124,92,255,0.3);} 
+    .glow-border{ box-shadow: 0 0 30px rgba(124,92,255,0.2), inset 0 0 30px rgba(0,246,255,0.06);} 
+    .headline { font-weight:900 }
+    .fade-in { opacity:0; transform:translateY(20px); transition: all 1s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+    .pulse { animation:pulseGlow 3s infinite; }
+    @keyframes pulseGlow {0%,100%{text-shadow:0 0 10px #00f6ff,0 0 20px #7c5cff;}50%{text-shadow:0 0 25px #00f6ff,0 0 40px #7c5cff;}}
+    .bg-animate {
+      background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(124,92,255,0.1), transparent 70%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#02030a] text-slate-200 flex items-center justify-center p-6 relative overflow-hidden">
+  
+  <div id="bgLayer" class="absolute inset-0 bg-animate transition-all duration-300"></div>
+
+  <main class="w-full max-w-3xl mx-auto relative z-10">
+    <section class="relative rounded-2xl border border-transparent p-6 md:p-10 backdrop-blur-sm glow-border fade-in" id="mainCard" style="background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));">
+
+      <div class="flex items-start gap-6 md:gap-8">
+        <div class="flex-shrink-0 w-28 h-28 md:w-36 md:h-36 rounded-xl bg-gradient-to-br from-[rgba(0,246,255,0.12)] via-transparent to-[rgba(124,92,255,0.08)] flex items-center justify-center ring-1 ring-white/10 animate-pulse">
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-lg bg-[#06112a] flex items-center justify-center neon">
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100" height="100">
+  <!-- Glow background -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#7c5cff" stroke-width="4" opacity="0.2"/>
+  
+  <!-- Head -->
+  <circle cx="100" cy="100" r="60" fill="#111827" stroke="#00f6ff" stroke-width="3"/>
+  
+  <!-- Side hair -->
+  <path d="M45,90 Q40,100 45,110" stroke="#7c5cff" stroke-width="2" fill="none"/>
+  <path d="M155,90 Q160,100 155,110" stroke="#7c5cff" stroke-width="2" fill="none"/>
+  
+  <!-- Glasses -->
+  <circle cx="80" cy="95" r="15" fill="none" stroke="#7c5cff" stroke-width="3"/>
+  <circle cx="120" cy="95" r="15" fill="none" stroke="#7c5cff" stroke-width="3"/>
+  <line x1="95" y1="95" x2="105" y2="95" stroke="#7c5cff" stroke-width="2"/>
+  
+  <!-- Eyes (dots inside glasses) -->
+  <circle cx="80" cy="95" r="4" fill="#00f6ff"/>
+  <circle cx="120" cy="95" r="4" fill="#00f6ff"/>
+  
+  <!-- Mouth -->
+  <path d="M80,125 Q100,135 120,125" stroke="#00f6ff" stroke-width="3" fill="none"/>
+</svg>
+
+          </div>
+        </div>
+
+        <div class="flex-1">
+          <h1 class="headline text-2xl md:text-4xl leading-tight text-white neon pulse">Gracias, <span id="teacherName">Profesor</span> ✨</h1>
+          <p class="mt-3 text-slate-300 md:text-lg">Por enseñarme <strong class="text-indigo-300">Programación</strong>, <strong class="text-indigo-300">Redes</strong> y <strong class="text-indigo-300">Diseño web</strong>. Gracias a usted descubrí cuánto podía disfrutar aprendiendo y superándome.</p>
+
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+            <button id="openLetter" class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-gradient-to-r from-[#00f6ff33] to-[#7c5cff33] ring-1 ring-white/6 hover:scale-[1.05] transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#7c5cff]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"/></svg>
+              Leer despedida
+            </button>
+          </div>
+
+          <p class="mt-4 text-sm text-slate-400">Quiero aprovechar también para decir: <span class="font-medium text-indigo-300">perdón por mi entrega tarde</span>. Gracias por entender y por haber sido inspiración.</p>
+        </div>
+      </div>
+
+      <hr class="my-6 border-t border-white/10" />
+
+      <article id="message" class="hidden rounded-xl p-6 md:p-8 bg-gradient-to-b from-[rgba(255,255,255,0.05)] to-transparent border border-white/10 neon fade-in">
+
+        <h2 class="text-xl md:text-2xl font-bold text-white"> From Adam to:</h2>
+        <p class="mt-3 text-slate-300">Prof Jeo,</p>
+        <p class="mt-2 text-slate-300">Quería despedirme y agradecerle por todo lo que hizo por mí. Sus clases fueron las que más me inspiraron, me enseñó a resolver problemas, a pensar con lógica y a disfrutar el proceso. Gracias por su paciencia y por demostrar que le importa que aprendamos.</p>
+        <p class="mt-2 text-slate-300">Le deseo lo mejor en Tegucigalpa, que disfrute su nueva etapa enseñando y aprendiendo fuera del aula. Se merece ser feliz haciendo lo que ama.</p>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-3 rounded-lg bg-[#06102a] border border-white/10">
+            <div class="text-xs text-slate-400">Materias favoritas</div>
+            <div class="mt-1 font-medium text-indigo-300">Programación · Redes · Diseño web</div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[#06102a] border border-white/10">
+            <div class="text-xs text-slate-400">Por mi parte</div>
+            <div class="mt-1 font-medium text-slate-300">Perdón por entregar tarde — gracias por su comprensión y por enseñarme más que contenidos.</div>
+          </div>
+        </div>
+
+        <footer class="mt-6 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-400">Con aprecio,</div>
+            <div class="font-semibold text-white">Un alumno que aprendió gracias a usted</div>
+          </div>
+        </footer>
+      </article>
+
+      
+    </section>
+
+    <footer class="mt-6 text-center text-slate-500 text-sm relative z-10">Hecho con ❤️</footer>
+  </main>
+
+  <script>
+    const teacherName = "Jeovanny Barrera"; 
+    const pageTitle = "Despedida y gracias — " + teacherName;
+    document.getElementById('teacherName').textContent = teacherName;
+    document.title = pageTitle;
+
+   
+    const openBtn = document.getElementById('openLetter');
+    const message = document.getElementById('message');
+    openBtn.addEventListener('click', ()=>{
+      message.scrollIntoView({behavior:'smooth'});
+      setTimeout(()=> message.classList.add('visible'),400);
+    });
+
+   
+    window.addEventListener('load', ()=>{
+      document.getElementById('mainCard').classList.add('visible');
+    });
+
+ 
+    const bgLayer = document.getElementById('bgLayer');
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      bgLayer.style.setProperty('--mx', x+'%');
+      bgLayer.style.setProperty('--my', y+'%');
+    });
+
+    const openBtnn = document.getElementById('openLetter');
+const messagen = document.getElementById('message');
+
+openBtn.addEventListener('click', () => {
+  if (message.classList.contains('hidden')) {
+    message.classList.remove('hidden');
+    setTimeout(() => message.classList.add('visible'), 50);
+    message.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    message.classList.add('hidden');
+    message.classList.remove('visible');
+  }
+});
+
+  </script>
+</body>
+</html>
